@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Gift for Us <3 </title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <section id="page1" class="page active">
+        <div class="content-box">
+            <h1 class="tiktok-title">A Little snippet About Us! 💌</h1>
+            <div class="envelope-tiktok" id="envelope">
+                <div class="flap"></div>
+                <div class="seal-container">
+            </div>
+            <p class="click-hint">Click the seal to open</p>
+        </div>
+    </section>
+
+    <section id="page2" class="page">
+        <div class="content-box">
+            <h2 class="section-title">These are for Us<3 </h2>
+            <div class="gift-grid">
+                <div class="gift-item" onclick="openContent('letter')">
+                    <img src="foto 1.jpeg" alt="Message 1" class="gift-icon-img">
+                    <span class="gift-label">Message 1</span>
+                </div>
+                <div class="gift-item" onclick="openContent('flower')">
+                    <img src="foto 3.jpeg" alt="Message 2" class="gift-icon-img">
+                    <span class="gift-label">Message 2</span>
+                </div>
+                <div class="gift-item" onclick="openContent('cake')">
+                    <img src="foto 6.jpeg" alt="Message 3" class="gift-icon-img">
+                    <span class="gift-label">Message 3</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="detailPage" class="page">
+        <div class="content-box">
+            
+            <div id="content-letter" class="detail-container hidden">
+                <h3>Our Happy Memories</h3>
+                <div class="polaroid-gallery">
+                    <div class="polaroid p1"><img src="foto 4.jpeg" alt="Foto 1"></div>
+                    <div class="polaroid p2"><img src="foto 2.jpeg"Foto 2"></div>
+                </div>
+                <div class="letter-display">
+                    <p>Satu frame, sejuta cerita!!</p>
+                    <p>Memory ini nggak akan membuat waktu berhenti. Tapi setidaknya, mengingatkan kita untuk nggak lupa bersyukur apapun keadaannya....Terima kasih ya sudah menjadi orang yang luar biasa! Aku sangat bersyukur bisa terlahir di keluarga ini.</p>
+                </div>
+            </div>
+
+            <div id="content-flower" class="detail-container hidden">
+                <h3>baca lagi pesan nya yaa💐</h3>
+                <img src="foto 7.jpeg" alt="Buket Bunga" class="flower-detail-img">
+                <p class="meaning-text">"walau kita sekarang terpisah oleh jarak, tapi doa tasya gaa pernah ketinggalan bawa nama kalian mak, pak."</p>
+            </div>
+
+            <div id="content-cake" class="detail-container hidden">
+                <h3>Make a Wish buat keluarga ini! </h3>
+                <img src="foto 5.jpeg" alt="Kue Premium" class="cake-detail-img">
+                <p class="meaning-text">"Semoga keluarga ini tetap tumbuh dan berkembang dalam Iman, dan Tuhan turut selalu campur tangan dalam keluarga ini! Amin..."</p>
+            </div>
+
+            <button class="btn-back" onclick="closeContent()">Back to gifts</button>
+        </div>
+    </section>
+
+    <audio id="background-music" loop preload="auto">
+        <source src="Sal Priadi - Kita usahakan rumah itu Official Audio.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+/* Reset & Font Setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #8a1f33; /* Merah gelap premium */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 15px;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+}
+
+/* Page Container */
+.page {
+    width: 100%;
+    max-width: 450px;
+    position: absolute;
+    display: none; /* Menyembunyikan semua halaman */
+}
+
+/* Memunculkan Halaman yang Aktif */
+.page.active {
+    display: block;
+    position: relative;
+}
+
+.content-box {
+    background: #fffcfb;
+    width: 100%;
+    padding: 40px 25px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    border: 4px solid #f2e1c9;
+    text-align: center;
+    animation: scaleIn 0.5s ease-out;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Halaman 1: Amplop */
+.tiktok-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-style: italic;
+    color: #4a0f1d;
+    margin-bottom: 35px;
+}
+
+.envelope-tiktok {
+    width: 200px;
+    height: 130px;
+    background-color: #a32e41;
+    margin: 0 auto;
+    border-radius: 10px;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.envelope-tiktok:hover {
+    transform: scale(1.05);
+}
+
+.envelope-tiktok .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #7a1b2e;
+    clip-path: polygon(0 0, 50% 55%, 100% 0);
+    border-radius: 10px 10px 0 0;
+    transition: transform 0.4s ease;
+    z-index: 1;
+}
+
+.envelope-tiktok.open .flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.seal-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    transition: opacity 0.2s ease;
+}
+
+.wax-seal-img {
+    width: 60px;
+    height: 60px;
+}
+
+.envelope-tiktok.open .seal-container {
+    opacity: 0;
+}
+
+.click-hint {
+    font-size: 0.9rem;
+    color: #9c8e8e;
+    margin-top: 25px;
+    font-style: italic;
+}
+
+/* Halaman 2: Menu Kado */
+.section-title {
+    font-size: 1.8rem;
+    margin-bottom: 40px;
+    font-style: italic;
+    color: #4a0f1d;
+}
+
+.gift-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.gift-item {
+    background: #fffcfb;
+    border: 2px solid #e2d1bb;
+    border-radius: 15px;
+    padding: 20px 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.gift-item:hover {
+    background: #a32e41;
+    transform: translateY(-5px);
+    border-color: #a32e41;
+}
+
+.gift-icon-img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.gift-label {
+    font-size: 0.85rem;
+    color: #4a0f1d;
+    font-weight: 500;
+}
+
+.gift-item:hover .gift-label {
+    color: white;
+}
+
+/* Halaman Detail */
+.polaroid-gallery {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.polaroid {
+    background: white;
+    padding: 8px 8px 20px 8px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    border: 1px solid #ddd;
+    max-width: 140px;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+}
+
+.polaroid.p1 { transform: rotate(-5deg); }
+.polaroid.p2 { transform: rotate(5deg); }
+
+.letter-display {
+    text-align: left;
+    color: #4a1c24;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    background: #fff0f1;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.flower-detail-img, .cake-detail-img {
+    width: 100%;
+    max-width: 160px;
+    height: 160px;
+    margin: 15px auto;
+    display: block;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.meaning-text {
+    color: #6b5b5b;
+    font-style: italic;
+    font-size: 0.9rem;
+    margin: 15px 0;
+}
+
+.btn-back {
+    margin-top: 20px;
+    background-color: transparent;
+    border: 2px solid #a32e41;
+    color: #a32e41;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-back:hover {
+    background-color: #a32e41;
+    color: white;
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
